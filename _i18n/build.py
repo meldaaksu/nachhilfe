@@ -5,7 +5,7 @@ content) found in TEXTS is replaced; everything else stays as it is. Run after c
 
     python3 _i18n/build.py
 
-It writes tr/ and en/ next to the German pages and lists German texts that have no translation yet.
+It writes tr/, en/ and sitemap.xml next to the German pages and lists German texts that have no translation yet.
 Impressum and Datenschutz stay German only.
 """
 import html
@@ -18,6 +18,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ['index.html', 'kurse.html', 'projekte.html', 'ueber-uns.html', 'galerie.html']
 GERMAN_ONLY = ['impressum.html', 'datenschutz.html']
 LANGS = {'de': 'DE', 'tr': 'TR', 'en': 'EN'}
+SITE = 'https://www.fokuslernzentrum.de/'
+SEO_TAG = re.compile(r'^\s*<(?:meta (?:property="og:|name="twitter:)|link rel="(?:canonical|alternate)")[^>]*>\n', re.M)
 # Texts that are the same in every language (names, formulas, sample phrases in the speech bubbles).
 KEEP = re.compile(r'^(DE|TR|EN|FOKUS.*|Luisen Bildungsverein e\.V\.|Darmstadt|Online|Bonjour!|x² \+ y² = z²|H₂O|info@beispiel\.de|info@fokuslernzentrum\.de|06151 4920501|'
                   r'Saalbaustraße 22.*|64283 Darmstadt|https?://.*|summary_large_image|website|noindex|#\w+|width=.*|Hallo!.*|Hello!.*|Bonjour !.*|Was für.*|Schön, dich.*|.*\|.*)$')
@@ -78,10 +80,36 @@ def attr(value, table, missing):
     return value
 
 
+def url(page, lang='de'):
+    return SITE + ('' if lang == 'de' else f'{lang}/') + ('' if page == 'index.html' else page)
+
+
+def seo(source, page, lang):
+    """Canonical, language alternates and share preview, all built from the page's own title and description."""
+    title = re.search(r'<title>(.*?)</title>', source).group(1)
+    text = re.search(r'name="description" content="([^"]*)"', source).group(1)
+    tags = [f'<link rel="canonical" href="{url(page, lang)}">']
+    if page in PAGES:
+        tags += [f'<link rel="alternate" hreflang="{code}" href="{url(page, code)}">' for code in LANGS]
+        tags.append(f'<link rel="alternate" hreflang="x-default" href="{url(page)}">')
+    tags += ['<meta property="og:type" content="website">',
+             '<meta property="og:site_name" content="FOKUS Lernzentrum">',
+             f'<meta property="og:locale" content="{ {"de": "de_DE", "tr": "tr_TR", "en": "en_GB"}[lang] }">',
+             f'<meta property="og:title" content="{title}">',
+             f'<meta property="og:description" content="{text}">',
+             f'<meta property="og:url" content="{url(page, lang)}">',
+             f'<meta property="og:image" content="{SITE}og-image.png">',
+             '<meta property="og:image:width" content="1200">',
+             '<meta property="og:image:height" content="630">',
+             '<meta name="twitter:card" content="summary_large_image">']
+    block = ''.join(f'  {tag}\n' for tag in tags)
+    return SEO_TAG.sub('', source).replace('  <link rel="icon"', block + '  <link rel="icon"', 1)
+
+
 def relocate(source):
     """Paths for a page one folder deeper (tr/, en/)."""
     source = source.replace('"images/', '"../images/')
-    for asset in ('style.css', 'script.js', 'fokus-logo-light.svg', 'favicon.png', 'apple-touch-icon.png', 'impressum.html', 'datenschutz.html'):
+    for asset in ('style.css', 'script.js', 'fokus-logo-light.svg', 'favicon.png', 'apple-touch-icon.png', 'impressum.html', 'datenschutz.html', 'kontakt.php'):
         source = source.replace(f'"{asset}', f'"../{asset}')
     return source
 
@@ -89,16 +117,20 @@ def relocate(source):
 missing = set()
 for page in PAGES + GERMAN_ONLY:
     path = ROOT / page
-    path.write_text(put_switcher(path.read_text(), page, 'de'))
+    path.write_text(seo(put_switcher(path.read_text(), page, 'de'), page, 'de'))
 for lang in ('tr', 'en'):
     (ROOT / lang).mkdir(exist_ok=True)
     for page in PAGES:
-        source = (ROOT / page).read_text()
+        source = SEO_TAG.sub('', (ROOT / page).read_text())
         source = source.replace('<html lang="de">', f'<html lang="{lang}">', 1)
         source = put_switcher(relocate(translate(source, lang, missing)), page, lang)
-        (ROOT / lang / page).write_text(source)
+        (ROOT / lang / page).write_text(seo(source, page, lang))
 
-print('Fertig: tr/ und en/ erzeugt.')
+entries = [url(p, lang) for p in PAGES for lang in LANGS] + [url(p) for p in GERMAN_ONLY]
+(ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                  + ''.join(f'  <url><loc>{entry}</loc></url>\n' for entry in entries) + '</urlset>\n')
+
+print('Fertig: tr/, en/ und sitemap.xml erzeugt.')
 if missing:
     print('Ohne Übersetzung:')
     for text in sorted(missing):

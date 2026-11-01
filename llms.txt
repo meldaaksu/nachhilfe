@@ -1,0 +1,15 @@
+# FOKUS Lernzentrum Darmstadt
+
+> Nachhilfe für die Klassen 3 bis 13 in Mathematik, Deutsch, Englisch, Französisch und Naturwissenschaften, online oder vor Ort in Darmstadt. Ein Angebot des Luisen Bildungsverein e.V.
+
+- Adresse: Saalbaustraße 22, 64283 Darmstadt
+- Telefon: 06151 4920501
+- E-Mail: info@fokuslernzentrum.de
+- Sprachen der Website: Deutsch, Türkisch, Englisch
+
+## Seiten
+
+- [Startseite](https://www.fokuslernzentrum.de/): Lernangebote, Preise, Anmeldung und häufige Fragen
+- [Kurse](https://www.fokuslernzentrum.de/kurse.html): Kursangebote
+- [Projekte](https://www.fokuslernzentrum.de/projekte.html): Projekte des Lernzentrums
+- [Über uns](https://www.fokuslernzentrum.de/ueber-uns.html): Das Lernzentrum und sein Träger

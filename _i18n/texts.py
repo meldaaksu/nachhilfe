@@ -54,6 +54,7 @@ TEXTS = {
     'Lernmaterialien und Notizen auf einem Schreibtisch': {'tr': 'Masa üzerinde ders materyalleri ve notlar', 'en': 'Study materials and notes on a desk'},
     'Klassenstufen.': {'tr': 'sınıf seviyesi.', 'en': 'grade levels.'},
     'Ein Ziel: weiterkommen.': {'tr': 'Tek hedef: ilerlemek.', 'en': 'One goal: moving forward.'},
+    '0 € mit BuT: Kostenlose Nachhilfe mit dem Bildungs- und Teilhabepaket': {'tr': '0 € BuT ile: Eğitim ve Katılım Paketi ile ücretsiz özel ders', 'en': '0 € with BuT: free tutoring with the Education and Participation Package'},
     'Kostenlose Nachhilfe mit dem Bildungs- und Teilhabepaket': {'tr': 'Eğitim ve Katılım Paketi ile ücretsiz özel ders', 'en': 'Free tutoring with the Education and Participation Package'},
     'Kostenlose Nachhilfe · Jobcenter · BuT ·': {'tr': 'Ücretsiz özel ders · Jobcenter · BuT ·', 'en': 'Free tutoring · Jobcenter · BuT ·'},
     'mit BuT': {'tr': 'BuT ile', 'en': 'with BuT'},
@@ -310,4 +311,15 @@ TEXTS = {
     'Darüber hinaus schaffen wir durch Projekte und Bildungsangebote Möglichkeiten zur Begegnung und gesellschaftlichen Teilhabe für Menschen jeden Alters. Auch berufliche Kurse gehören zu unserem Angebotsspektrum. Als Einrichtung eines gemeinnützigen Vereins arbeiten wir ohne Gewinnerzielungsabsicht – für mehr Chancengleichheit, Vielfalt und gemeinsame Verantwortung.': {
         'tr': 'Bunun yanı sıra projeler ve eğitim programlarıyla her yaştan insan için buluşma ve topluma katılım imkânları yaratıyoruz. Mesleki kurslar da hizmetlerimiz arasında. Kâr amacı gütmeyen bir derneğin kurumu olarak kâr amacı olmadan çalışıyoruz – daha fazla fırsat eşitliği, çeşitlilik ve ortak sorumluluk için.',
         'en': 'Beyond that, our projects and educational programmes create opportunities for encounter and participation in society for people of all ages. Vocational courses are also part of what we offer. As part of a non-profit association, we work without aiming for profit – for more equal opportunities, diversity and shared responsibility.'},
+    # SEO descriptions, contact form note
+    'Kurse im FOKUS Lernzentrum Darmstadt: Integrationskurse, Türkischkurs, Beruf und Qualifizierung, Kunst und Kreativität, Ebru-Kurs sowie Musik und Kultur.': {
+        'tr': 'FOKUS Lernzentrum Darmstadt kursları: entegrasyon kursları, Türkçe kursu, meslek ve yeterlilik, sanat ve yaratıcılık, ebru kursu, müzik ve kültür.',
+        'en': 'Courses at FOKUS Lernzentrum Darmstadt: integration courses, Turkish course, career and qualification, art and creativity, ebru course, music and culture.'},
+    'Projekte des FOKUS Lernzentrum Darmstadt: Bildung für alle, Sprache verbindet, Gemeinsam Zukunft gestalten, Karrieretage und Empowerment 4.0.': {
+        'tr': 'FOKUS Lernzentrum Darmstadt projeleri: Herkes için eğitim, Dil birleştirir, Geleceği birlikte şekillendirmek, Kariyer günleri ve Empowerment 4.0.',
+        'en': 'Projects at FOKUS Lernzentrum Darmstadt: Education for all, Language connects, Shaping the future together, Career days and Empowerment 4.0.'},
+    'Galerie des FOKUS Lernzentrum Darmstadt: Einblicke in unser Lernzentrum folgen in Kürze.': {
+        'tr': 'FOKUS Lernzentrum Darmstadt galerisi: merkezimizden kareler çok yakında burada.',
+        'en': 'Gallery of FOKUS Lernzentrum Darmstadt: a look inside our learning centre is coming soon.'},
+    'Wir melden uns so schnell wie möglich bei dir.': {'tr': 'En kısa sürede sana dönüş yapacağız.', 'en': 'We’ll get back to you as soon as possible.'},
 }

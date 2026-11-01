@@ -29,7 +29,6 @@ function closeMenu() {
 
 function syncMenu() {
   menuButton.hidden = !mobile.matches;
-  navigation.classList.toggle('collapsible', mobile.matches);
   closeMenu();
 }
 
@@ -264,27 +263,19 @@ if (!motion.matches && 'IntersectionObserver' in window) {
   }
 }
 
-// Contact form via Formspree. It stays a preview until the placeholder form ID
-// in the form's action is replaced with a real one.
+// Contact form: kontakt.php on the server sends the request by email.
 const form = document.querySelector('.contact-form');
 if (form) {
   const say = {
-    de: { ready: 'Wir melden uns so schnell wie möglich bei dir.', sending: 'Wird gesendet …', sent: 'Vielen Dank! Deine Anfrage ist bei uns angekommen.', failed: 'Das hat leider nicht geklappt. Bitte versuche es später erneut oder schreib uns eine E-Mail.' },
-    tr: { ready: 'En kısa sürede sana dönüş yapacağız.', sending: 'Gönderiliyor …', sent: 'Teşekkürler! Talebin bize ulaştı.', failed: 'Maalesef olmadı. Lütfen daha sonra tekrar dene ya da bize e-posta yaz.' },
-    en: { ready: 'We’ll get back to you as soon as possible.', sending: 'Sending …', sent: 'Thank you! We have received your request.', failed: 'Sorry, that didn’t work. Please try again later or send us an email.' },
+    de: { sending: 'Wird gesendet …', sent: 'Vielen Dank! Deine Anfrage ist bei uns angekommen.', failed: 'Das hat leider nicht geklappt. Bitte versuche es später erneut oder schreib uns eine E-Mail.' },
+    tr: { sending: 'Gönderiliyor …', sent: 'Teşekkürler! Talebin bize ulaştı.', failed: 'Maalesef olmadı. Lütfen daha sonra tekrar dene ya da bize e-posta yaz.' },
+    en: { sending: 'Sending …', sent: 'Thank you! We have received your request.', failed: 'Sorry, that didn’t work. Please try again later or send us an email.' },
   }[document.documentElement.lang] ?? {};
   const submitButton = form.querySelector('button[type="submit"]');
   const formStatus = form.querySelector('.form-status');
-  const configured = !form.action.includes('DEINE-FORM-ID');
-
-  if (configured) {
-    submitButton.disabled = false;
-    form.querySelector('.form-note').textContent = say.ready;
-  }
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (!configured) return;
 
     // Join repeated fields (several subjects) into one readable value.
     const data = {};

@@ -1,0 +1,31 @@
+# Strato: redirects, error page, security headers and browser cache.
+Options -Indexes
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+RewriteBase /
+# The other domains and the address without www lead to the main address.
+RewriteCond %{HTTP_HOST} ^fokuslernzentrum\.de$ [NC,OR]
+RewriteCond %{HTTP_HOST} ^(www\.)?fokuslernzentrum\.com$ [NC,OR]
+RewriteCond %{HTTP_HOST} ^(www\.)?fokusnachhilfe\.(de|com)$ [NC]
+RewriteRule ^ https://www.fokuslernzentrum.de%{REQUEST_URI} [R=301,L]
+
+<IfModule mod_headers.c>
+  # The hash allows the one small script in each page head; update it when that script changes.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-WPNvEmzS79KNKcJSqd0u5cK7HAwc8i+Hb7NLhkEf++o='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/css "access plus 1 hour"
+  ExpiresByType text/javascript "access plus 1 hour"
+  ExpiresByType application/javascript "access plus 1 hour"
+</IfModule>
