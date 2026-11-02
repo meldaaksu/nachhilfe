@@ -109,6 +109,7 @@ def seo(source, page, lang):
 def relocate(source):
     """Paths for a page one folder deeper (tr/, en/)."""
     source = source.replace('"images/', '"../images/')
+    source = source.replace('"fonts/', '"../fonts/')
     for asset in ('style.css', 'script.js', 'fokus-logo-light.svg', 'favicon.png', 'apple-touch-icon.png', 'impressum.html', 'datenschutz.html', 'kontakt.php'):
         source = source.replace(f'"{asset}', f'"../{asset}')
     return source

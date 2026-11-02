@@ -15,11 +15,29 @@ function field(array $data, string $key, int $limit): string {
   return is_string($value) ? mb_substr(trim($value), 0, $limit) : '';
 }
 
+// At most $limit requests per hour from one address, so a bot can't flood the mailbox.
+// The counters live outside the public folder; only a hash of the address is stored, and older hours are deleted.
+// If the folder can't be written, the form keeps working without a limit.
+function tooMany(int $limit): bool {
+  $dir = dirname(__DIR__) . '/formular-limit';
+  if (!@is_dir($dir) && !@mkdir($dir, 0700)) return false;
+  $hour = (string) intdiv(time(), 3600);
+  foreach (glob("$dir/*") ?: [] as $old) {
+    if (strpos(basename($old), "$hour-") !== 0) @unlink($old);
+  }
+  $file = "$dir/$hour-" . hash('sha256', $_SERVER['REMOTE_ADDR'] ?? '');
+  if (is_file($file) && filesize($file) >= $limit) return true;
+  @file_put_contents($file, '.', FILE_APPEND | LOCK_EX);
+  return false;
+}
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') answer(405, false);
 
 // Only this site may post here.
 $origin = parse_url($_SERVER['HTTP_ORIGIN'] ?? '', PHP_URL_HOST);
 if ($origin !== ($_SERVER['HTTP_HOST'] ?? '')) answer(403, false);
+
+if (tooMany(5)) answer(429, false);
 
 $data = json_decode(file_get_contents('php://input', false, null, 0, 20000), true);
 if (!is_array($data)) answer(400, false);

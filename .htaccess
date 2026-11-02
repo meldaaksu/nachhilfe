@@ -16,7 +16,12 @@ RewriteRule ^ https://www.fokuslernzentrum.de%{REQUEST_URI} [R=301,L]
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
-  Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+  # No HTTPS condition: Strato doesn't pass that variable on, and browsers ignore this header over plain HTTP anyway.
+  Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript image/svg+xml application/xml text/plain
 </IfModule>
 
 <IfModule mod_expires.c>

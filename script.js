@@ -202,6 +202,8 @@ if (!motion.matches && 'IntersectionObserver' in window) {
       headingObserver.unobserve(entry.target);
     });
   }, { threshold: 0.3 });
+  // The slide starts once the heading font is there (at the latest after 0.8s), so the letters don't change size mid-way.
+  const fontReady = Promise.race([document.fonts.load('800 1em Manrope'), new Promise((resolve) => { setTimeout(resolve, 800); })]);
   document.querySelectorAll('main h2:not(.topics h2), .about h1, .topics-page h1').forEach((heading) => {
     heading.classList.add('split');   // before splitting, so the words start hidden instead of sliding down first
     const texts = [];
@@ -221,14 +223,16 @@ if (!motion.matches && 'IntersectionObserver' in window) {
       });
       node.replaceWith(words);
     });
-    // Words on the same line share a delay, so the heading opens line by line.
-    let line = -1;
-    let top = null;
-    heading.querySelectorAll('.w').forEach((word) => {
-      if (top === null || Math.abs(word.offsetTop - top) > 4) { line++; top = word.offsetTop; }
-      word.style.setProperty('--d', `${line * 0.12}s`);
+    fontReady.finally(() => {
+      // Words on the same line share a delay, so the heading opens line by line.
+      let line = -1;
+      let top = null;
+      heading.querySelectorAll('.w').forEach((word) => {
+        if (top === null || Math.abs(word.offsetTop - top) > 4) { line++; top = word.offsetTop; }
+        word.style.setProperty('--d', `${line * 0.12}s`);
+      });
+      headingObserver.observe(heading);
     });
-    headingObserver.observe(heading);
   });
 
   // Count "3–13" up from 3 when it comes into view.
