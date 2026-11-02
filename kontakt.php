@@ -16,11 +16,17 @@ function field(array $data, string $key, int $limit): string {
 }
 
 // At most $limit requests per hour from one address, so a bot can't flood the mailbox.
-// The counters live outside the public folder; only a hash of the address is stored, and older hours are deleted.
-// If the folder can't be written, the form keeps working without a limit.
+// The counters live outside the public folder (above it, or else in PHP's temp folder); only a hash of the address is stored, and older hours are deleted.
+// If neither folder can be written, the form keeps working without a limit.
 function tooMany(int $limit): bool {
-  $dir = dirname(__DIR__) . '/formular-limit';
-  if (!@is_dir($dir) && !@mkdir($dir, 0700)) return false;
+  $dir = null;
+  foreach ([dirname(__DIR__) . '/formular-limit', sys_get_temp_dir() . '/fokus-formular-limit'] as $candidate) {
+    if ((@is_dir($candidate) || @mkdir($candidate, 0700)) && @is_writable($candidate)) {
+      $dir = $candidate;
+      break;
+    }
+  }
+  if ($dir === null) return false;
   $hour = (string) intdiv(time(), 3600);
   foreach (glob("$dir/*") ?: [] as $old) {
     if (strpos(basename($old), "$hour-") !== 0) @unlink($old);
