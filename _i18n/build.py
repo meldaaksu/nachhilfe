@@ -17,6 +17,8 @@ from texts import TEXTS
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ['index.html', 'kurse.html', 'projekte.html', 'ueber-uns.html', 'galerie.html']
 GERMAN_ONLY = ['impressum.html', 'datenschutz.html']
+# Left out of sitemap.xml until it has content.
+NOT_IN_SITEMAP = ['galerie.html']
 LANGS = {'de': 'DE', 'tr': 'TR', 'en': 'EN'}
 SITE = 'https://www.fokuslernzentrum.de/'
 SEO_TAG = re.compile(r'^\s*<(?:meta (?:property="og:|name="twitter:)|link rel="(?:canonical|alternate)")[^>]*>\n', re.M)
@@ -127,7 +129,7 @@ for lang in ('tr', 'en'):
         source = put_switcher(relocate(translate(source, lang, missing)), page, lang)
         (ROOT / lang / page).write_text(seo(source, page, lang))
 
-entries = [url(p, lang) for p in PAGES for lang in LANGS] + [url(p) for p in GERMAN_ONLY]
+entries = [url(p, lang) for p in PAGES if p not in NOT_IN_SITEMAP for lang in LANGS] + [url(p) for p in GERMAN_ONLY]
 (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                   + ''.join(f'  <url><loc>{entry}</loc></url>\n' for entry in entries) + '</urlset>\n')
 

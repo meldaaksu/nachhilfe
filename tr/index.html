@@ -25,6 +25,39 @@
   <link rel="icon" href="../favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 
+  <!-- For Google: who and where the centre is. Only facts shown on the page; this is data, not a script, so the CSP doesn't block it. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["EducationalOrganization", "LocalBusiness"],
+    "name": "FOKUS Lernzentrum",
+    "description": "Nachhilfe für die Klassen 3 bis 13 in Mathematik, Deutsch, Englisch, Französisch und Naturwissenschaften – online oder vor Ort in Darmstadt.",
+    "url": "https://www.fokuslernzentrum.de/",
+    "logo": "https://www.fokuslernzentrum.de/apple-touch-icon.png",
+    "image": "https://www.fokuslernzentrum.de/og-image.png",
+    "email": "info@fokuslernzentrum.de",
+    "telephone": "+49 6151 4920501",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Saalbaustraße 22",
+      "postalCode": "64283",
+      "addressLocality": "Darmstadt",
+      "addressCountry": "DE"
+    },
+    "areaServed": "Darmstadt",
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Thursday"], "opens": "13:30", "closes": "19:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "13:30" }
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer service",
+      "telephone": "+49 6151 4920501",
+      "availableLanguage": ["de", "tr", "en"]
+    },
+    "parentOrganization": { "@type": "Organization", "name": "Luisen Bildungsverein e.V.", "url": "https://luisenbildungsverein.de" }
+  }
+  </script>
   <link rel="preload" href="../fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../style.css">
   <script src="../script.js" defer></script>
