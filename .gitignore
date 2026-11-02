@@ -1,0 +1,5 @@
+# Local only: tools, audit report, build cache
+.claude/
+VIBE_CHECK.md
+__pycache__/
+.DS_Store
