@@ -133,17 +133,10 @@ h1 .accent { color: #00857e; background: linear-gradient(90deg, #01a4a1, #6fb52b
 .hero-visual::before { content: ""; position: absolute; inset: 24px -24px -24px 24px; border: 1px solid #a9d8d2; border-radius: 100px 12px 12px 12px; }
 .hero-visual img { position: relative; width: 100%; height: 550px; object-fit: cover; border-radius: 100px 12px 12px 12px; filter: saturate(.75); }
 .photo-label { position: absolute; left: -30px; bottom: 28px; width: 205px; background: var(--leaf); color: white; padding: 25px 28px; border-radius: 6px; box-shadow: 0 16px 36px #00817d40; }
-.photo-label strong { display: block; font-family: "Manrope", sans-serif; font-size: 43px; line-height: 1; letter-spacing: -.06em; }
+.photo-label strong { display: block; font-family: "Manrope", sans-serif; font-size: 43px; line-height: 1; letter-spacing: -.03em; }
 .photo-label small { display: block; margin-top: 10px; font-size: 12px; line-height: 1.6; font-weight: 700; }
 
 /* Summary and sections */
-.intro-strip { background: var(--ink); color: white; }
-.strip-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
-.strip-item { padding: 30px 40px; border-right: 1px solid #ffffff30; }
-.strip-item:first-child { padding-left: 0; }
-.strip-item:last-child { border: 0; }
-.strip-item strong { display: block; font-family: "Manrope", sans-serif; font-size: 26px; margin-bottom: 7px; letter-spacing: -.04em; }
-.strip-item span { color: #b9c8d5; font-size: 12px; }
 .section { padding: 100px 0; }
 .section-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 48px; }
 .section-top h2 { max-width: 740px; margin: 14px 0 0; font-size: clamp(36px, 4.4vw, 58px); line-height: 1.16; }
@@ -339,7 +332,7 @@ footer p { margin: 10px 0 0; color: #b9c8d5; font-size: 12px; line-height: 1.8; 
 .contact-form button { width: 100%; justify-content: space-between; border: 0; margin-top: 10px; }
 .contact-form button:disabled { background: #dce1e4; color: #43566a; cursor: not-allowed; transform: none; }
 
-/* Hero decoration and marquee */
+/* Hero decoration */
 .hero { position: relative; }
 .hero-grid { position: relative; z-index: 1; }
 /* Wide screens: a vine grows up the left edge as you read; leaves open along it. It replaces the top progress bar there. */
@@ -382,16 +375,11 @@ footer p { margin: 10px 0 0; color: #b9c8d5; font-size: 12px; line-height: 1.8; 
 .but-steps li > span { display: grid; place-items: center; width: 42px; height: 42px; flex-shrink: 0; border-radius: 50%; background: var(--yellow); color: var(--ink); font-size: 12px; font-weight: 700; }
 .but-steps h3 { margin: 0 0 6px; font-size: 18px; letter-spacing: -.03em; }
 .but-steps p { margin: 0; color: #c3d0dc; font-size: 14px; line-height: 1.7; }
-.marquee { overflow: hidden; background: var(--leaf); color: white; padding: 18px 0; }
-.marquee-track { display: flex; width: max-content; }
-.marquee-track span { font-family: "Manrope", sans-serif; font-size: 22px; font-weight: 800; letter-spacing: -.03em; padding-inline: 28px; white-space: nowrap; }
-.marquee-track span::after { content: "✦"; margin-left: 56px; color: #e6ac27; }
 
 /* Entrance, scroll and hover motion; no animation library needed. */
 @keyframes drift { to { transform: translate(60px, 40px) scale(1.15); } }
 @keyframes float { from { translate: 0 0; } to { translate: 0 -14px; } }
 @keyframes bob { from { transform: rotate(-2deg) translateY(0); } to { transform: rotate(2deg) translateY(-12px); } }
-@keyframes marquee { to { transform: translateX(-50%); } }
 @keyframes lg-book { from { opacity: 0; transform: translateY(30%) scaleY(.2); } }
 @keyframes lg-seed-drop { from { opacity: 0; transform: translateY(-260%); } }
 @keyframes lg-seed { 0%, 9%, 14% { transform: scale(1); } 3% { transform: scale(1.18, .86); } 6% { transform: scale(.92, 1.1); } 19%, 88% { transform: scale(0); } 96% { transform: scale(1.1); } 100% { transform: scale(1); } }
@@ -444,8 +432,6 @@ footer p { margin: 10px 0 0; color: #b9c8d5; font-size: 12px; line-height: 1.8; 
   .chip-3 { animation-delay: 1.5s, 2.3s; }
   .stamp { animation: fade-up .8s 1.4s both; }
   .stamp svg { animation: spin 16s linear infinite; }
-  .marquee-track { animation: marquee 32s linear infinite; }
-  .marquee:hover .marquee-track { animation-play-state: paused; }
   .faq-item[open] p { animation: fade-up .5s both; }
   .reveal { opacity: 0; transform: translateY(38px); transition: opacity .85s var(--reveal-delay, 0s), transform .85s cubic-bezier(.16,1,.3,1) var(--reveal-delay, 0s); }
   .approach-photo.reveal { transform: translateY(38px) scale(.96); }
@@ -517,12 +503,6 @@ footer p { margin: 10px 0 0; color: #b9c8d5; font-size: 12px; line-height: 1.8; 
   .stamp { right: -8px; bottom: -24px; width: 110px; height: 110px; }
   .stamp strong { font-size: 22px; }
 
-  .strip-item, .strip-item:first-child { padding: 20px 8px; text-align: center; }
-  .strip-item strong { font-size: 18px; margin-bottom: 4px; }
-  .strip-item span { font-size: 11px; }
-  .marquee { padding: 12px 0; }
-  .marquee-track span { font-size: 17px; padding-inline: 18px; }
-  .marquee-track span::after { margin-left: 36px; }
 
   .section { padding: 64px 0; }
   .section-top { align-items: flex-start; flex-direction: column; gap: 14px; margin-bottom: 30px; }
@@ -616,6 +596,62 @@ footer p { margin: 10px 0 0; color: #b9c8d5; font-size: 12px; line-height: 1.8; 
 .hero-trial-text strong { display: block; font-family: "Manrope", sans-serif; font-size: 19px; letter-spacing: -.03em; }
 .hero-trial-text small { display: block; margin-top: 2px; font-size: 13px; color: #ffffffd9; }
 .hero-trial .arrow { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+.summer-banner { display: flex; align-items: center; gap: 24px; margin-top: 24px; padding: 26px 30px; border-radius: 14px; background: white; border: 2px solid #00817d33; }
+.summer-banner h3 { margin: 0 0 4px; font-size: 24px; letter-spacing: -.04em; }
+.summer-banner p { margin: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
+.summer-banner > div { flex: 1; }
+.summer-banner .summer-lead { margin-bottom: 6px; color: #00756f; font-weight: 700; }
+.summer-badge { display: grid; place-content: center; width: 76px; height: 76px; flex: none; border-radius: 50%; background: var(--sun); color: var(--ink); font-family: "Manrope", sans-serif; font-size: 13px; font-weight: 800; line-height: 1.05; text-align: center; transform: rotate(-10deg); }
+.summer-badge b { display: block; font-size: 28px; letter-spacing: -.04em; }
+/* At a glance: five linked facts on white, under a thin stripe in the logo's leaf colours. The titles carry a highlighter stroke that
+   draws in once when the band scrolls into view (script.js adds .is-seen); without JS or with reduced motion it is
+   simply there. */
+.glance { position: relative; background: white; border-bottom: 1px solid var(--line); }
+.glance::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--leaf); }
+.glance-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin: 0; padding: 36px 0; list-style: none; }
+.glance-item + .glance-item { padding-left: 28px; border-left: 1px solid var(--line); }
+.glance-item { padding-right: 20px; }
+.glance-item a { display: flex; flex-direction: column; gap: 8px; height: 100%; color: var(--ink); text-decoration: none; }
+.glance-icon { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 4px; border-radius: 50%; background: var(--mint); color: #00756f; transition: transform .25s, background .25s, color .25s; }
+.glance-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.glance-item b { font-family: "Manrope", sans-serif; font-size: 17px; font-weight: 800; line-height: 1.3; letter-spacing: -.02em; hyphens: manual; }
+.glance-item mark { padding: 0 2px; color: inherit; background: linear-gradient(transparent 52%, #e6ac2785 52%, #e6ac2785 92%, transparent 92%) no-repeat 0 0 / 100% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.glance-sub { color: var(--ink-soft); font-size: 14px; line-height: 1.45; }
+/* Hover only on devices that really hover, so a tap on the phone does not leave the icon stuck in yellow. */
+.glance-item a:focus-visible .glance-icon { transform: rotate(-8deg); background: var(--sun); color: var(--ink); }
+.glance-item a:focus-visible mark { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+@media (hover: hover) {
+  .glance-item a:hover .glance-icon { transform: rotate(-8deg); background: var(--sun); color: var(--ink); }
+  .glance-item a:hover mark { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .glance-item mark { background-size: 0% 100%; transition: background-size .6s cubic-bezier(.3, .7, .3, 1); }
+  .js .glance.is-seen .glance-item mark { background-size: 100% 100%; }
+  .js .glance.is-seen .glance-item:nth-child(2) mark { transition-delay: .12s; }
+  .js .glance.is-seen .glance-item:nth-child(3) mark { transition-delay: .24s; }
+  .js .glance.is-seen .glance-item:nth-child(4) mark { transition-delay: .36s; }
+  .js .glance.is-seen .glance-item:nth-child(5) mark { transition-delay: .48s; }
+}
+/* Phone: a compact list, one row per fact (icon left, text right). The trial lesson and BuT are left out here,
+   because the hero shows both right above (green button, BuT stamp). */
+@media (max-width: 860px) {
+  .glance-item:nth-child(n+4) { display: none; }
+  .glance-list { display: block; padding: 10px 0; }
+  .glance-item, .glance-item + .glance-item { padding: 12px 0; border-left: 0; }
+  .glance-item + .glance-item { border-top: 1px solid var(--line); }
+  .glance-item a { display: grid; grid-template-columns: 38px 1fr; gap: 1px 14px; align-items: center; }
+  .glance-icon { grid-row: span 2; width: 38px; height: 38px; margin: 0; }
+  .glance-icon svg { width: 19px; height: 19px; }
+  .glance-item b { align-self: end; font-size: 15.5px; }
+  .glance-sub { align-self: start; font-size: 13.5px; }
+}
+/* 6 and 12 months explained, under the summer package */
+.term-details { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 40px; margin-top: 32px; }
+.term-details article { padding-top: 18px; border-top: 3px solid #00817d; }
+.term-details article + article { border-top-color: var(--sun); }
+.term-details h3 { margin: 0 0 10px; font-size: 20px; line-height: 1.3; letter-spacing: -.03em; }
+.term-details p { margin: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.65; }
+@media (max-width: 800px) { .term-details { grid-template-columns: 1fr; } }
 .trial-banner { position: relative; overflow: hidden; display: flex; align-items: center; gap: 24px; margin-top: 24px; padding: 26px 30px; border-radius: 14px; background: var(--leaf); color: white; box-shadow: 0 18px 40px #00817d33; }
 .trial-banner h3 { margin: 0 0 4px; font-size: 26px; letter-spacing: -.04em; }
 .trial-banner p { margin: 0; color: #ffffffd9; font-size: 15px; line-height: 1.6; }
@@ -633,6 +669,10 @@ footer p { margin: 10px 0 0; color: #b9c8d5; font-size: 12px; line-height: 1.8; 
 @keyframes trial-wobble { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(4deg) scale(1.05); } }
 @media (max-width: 800px) {
   .trial-banner { flex-wrap: wrap; gap: 16px; padding: 22px; }
+  .summer-banner { align-items: flex-start; gap: 16px; padding: 22px; }
+  .summer-badge { width: 60px; height: 60px; font-size: 11px; }
+  .summer-badge b { font-size: 22px; }
+  .summer-banner h3 { font-size: 22px; }
   .trial-badge { width: 60px; height: 60px; font-size: 13px; }
   .trial-banner h3 { font-size: 22px; }
   .trial-button { width: 100%; justify-content: center; }
@@ -706,7 +746,7 @@ footer p { margin: 10px 0 0; color: #b9c8d5; font-size: 12px; line-height: 1.8; 
 
 /* Main menu items in capitals (dropdown links, language switch and the button stay as they are). */
 .nav-links > a:not(.nav-button), .nav-group-toggle { text-transform: uppercase; letter-spacing: .02em; }
-@media (min-width: 1251px) and (max-width: 1420px) {
+@media (min-width: 1251px) {
   .nav-links { gap: 17px; }
   .nav-links > a:not(.nav-button), .nav-group-toggle { font-size: 13.5px; letter-spacing: 0; }
   .nav-links .nav-button { padding: 13px 15px; font-size: 13px; }

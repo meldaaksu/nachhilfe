@@ -12,4 +12,5 @@
 - [Startseite](https://www.fokuslernzentrum.de/): Lernangebote, Preise, Anmeldung und häufige Fragen
 - [Kurse](https://www.fokuslernzentrum.de/kurse.html): Kursangebote
 - [Projekte](https://www.fokuslernzentrum.de/projekte.html): Projekte des Lernzentrums
+- [Robotik](https://www.fokuslernzentrum.de/robotik.html): Workshop LEGO Robotik, demnächst Arduino und Scratch
 - [Über uns](https://www.fokuslernzentrum.de/ueber-uns.html): Das Lernzentrum und sein Träger

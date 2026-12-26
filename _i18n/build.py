@@ -15,7 +15,7 @@ import re
 from texts import TEXTS
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PAGES = ['index.html', 'kurse.html', 'projekte.html', 'ueber-uns.html', 'galerie.html']
+PAGES = ['index.html', 'kurse.html', 'projekte.html', 'robotik.html', 'ueber-uns.html', 'galerie.html']
 GERMAN_ONLY = ['impressum.html', 'datenschutz.html']
 # Left out of sitemap.xml until it has content.
 NOT_IN_SITEMAP = ['galerie.html']
@@ -23,7 +23,7 @@ LANGS = {'de': 'DE', 'tr': 'TR', 'en': 'EN'}
 SITE = 'https://www.fokuslernzentrum.de/'
 SEO_TAG = re.compile(r'^\s*<(?:meta (?:property="og:|name="twitter:)|link rel="(?:canonical|alternate)")[^>]*>\n', re.M)
 # Texts that are the same in every language (names, formulas, sample phrases in the speech bubbles).
-KEEP = re.compile(r'^(DE|TR|EN|FOKUS.*|Luisen Bildungsverein e\.V\.|Darmstadt|Online|Bonjour!|x² \+ y² = z²|H₂O|info@beispiel\.de|info@fokuslernzentrum\.de|06151 4920501|'
+KEEP = re.compile(r'^(DE|TR|EN|Arduino|Scratch|LED|\d+(?: cm| %|°)|FOKUS.*|Luisen Bildungsverein e\.V\.|Darmstadt|Online|Bonjour!|x² \+ y² = z²|H₂O|info@beispiel\.de|info@fokuslernzentrum\.de|06151 4920501|'
                   r'Saalbaustraße 22.*|64283 Darmstadt|https?://.*|summary_large_image|website|noindex|#\w+|width=.*|Hallo!.*|Hello!.*|Bonjour !.*|Was für.*|Schön, dich.*|.*\|.*)$')
 ATTRS = re.compile(r'\b(alt|aria-label|placeholder|content|title)="([^"]*)"')
 
@@ -112,7 +112,7 @@ def relocate(source):
     """Paths for a page one folder deeper (tr/, en/)."""
     source = source.replace('"images/', '"../images/')
     source = source.replace('"fonts/', '"../fonts/')
-    for asset in ('style.css', 'script.js', 'fokus-logo-light.svg', 'favicon.png', 'apple-touch-icon.png', 'impressum.html', 'datenschutz.html', 'kontakt.php'):
+    for asset in ('style.css', 'script.js', 'robotik.css', 'robotik.js', 'fokus-logo-light.svg', 'favicon.png', 'apple-touch-icon.png', 'impressum.html', 'datenschutz.html', 'kontakt.php'):
         source = source.replace(f'"{asset}', f'"../{asset}')
     return source
 

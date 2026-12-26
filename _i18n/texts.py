@@ -73,7 +73,7 @@ TEXTS = {
     'Klassen 3–13': {'tr': '3–13. sınıflar', 'en': 'Grades 3–13'},
 
     # Subjects
-    '01 / Unsere Fächer': {'tr': '01 / Derslerimiz', 'en': '01 / Our subjects'},
+    'Unsere Fächer': {'tr': 'Derslerimiz', 'en': 'Our subjects'},
     'Wissen beginnt': {'tr': 'Bilgi,', 'en': 'Knowledge starts'},
     'mit Verstehen.': {'tr': 'anlamakla başlar.', 'en': 'with understanding.'},
     'Von den Grundlagen bis zur Prüfungsvorbereitung: Wir machen komplexe Themen verständlich.': {
@@ -87,7 +87,6 @@ TEXTS = {
 
     # Approach
     'Lernumgebung in einem Unterrichtsraum': {'tr': 'Bir derslikte öğrenme ortamı', 'en': 'Learning environment in a classroom'},
-    '02 / Unser Lernkonzept': {'tr': '02 / Öğrenme anlayışımız', 'en': '02 / Our approach'},
     'Nicht einfach mehr lernen. Sondern besser.': {'tr': 'Daha çok değil. Daha iyi öğrenmek.', 'en': 'Not just more learning. Better learning.'},
     'Guter Unterricht beginnt mit Zuhören. Wir setzen auf verständliche Erklärungen, klare Lernziele und eine Atmosphäre, in der Fragen willkommen sind.': {
         'tr': 'İyi bir ders dinlemekle başlar. Anlaşılır açıklamalara, net öğrenme hedeflerine ve soruların hoş karşılandığı bir ortama önem veriyoruz.',
@@ -102,7 +101,6 @@ TEXTS = {
     'Mit jedem kleinen Erfolg wächst die Freude am Lernen.': {'tr': 'Her küçük başarıyla öğrenme keyfi büyür.', 'en': 'Every small success makes learning more enjoyable.'},
 
     # Learning mode
-    '03 / Lernmodus': {'tr': '03 / Ders şekli', 'en': '03 / Learning mode'},
     'Online oder vor Ort.': {'tr': 'Online veya yüz yüze.', 'en': 'Online or in person.'},
     'Unterrichtsformen': {'tr': 'Ders şekilleri', 'en': 'Lesson formats'},
     'Unterricht': {'tr': 'Ders', 'en': 'Lessons'},
@@ -112,7 +110,7 @@ TEXTS = {
     'Persönlich und konzentriert in unserem Lernzentrum.': {'tr': 'Öğrenme merkezimizde birebir ve odaklanmış.', 'en': 'Personal and focused at our learning centre.'},
 
     # Prices
-    '04 / Lernangebote': {'tr': '04 / Programlar', 'en': '04 / Options'},
+    'Lernangebote': {'tr': 'Programlar', 'en': 'Options'},
     'Für jeden Lernweg': {'tr': 'Her öğrenme yoluna', 'en': 'The right format'},
     'das passende Format.': {'tr': 'uygun bir format.', 'en': 'for every learner.'},
     'Unterschiedliche Lernformate, ein gemeinsames Ziel: mehr Sicherheit im Schulalltag.': {
@@ -156,6 +154,37 @@ TEXTS = {
     'Bei der Anmeldung entscheidest du dich für eine der beiden Laufzeiten.': {'tr': 'Kayıt sırasında bu iki süreden birini seçersin.', 'en': 'When you register, you choose one of the two terms.'},
     '6 Monate': {'tr': '6 ay', 'en': '6 months'},
     '12 Monate': {'tr': '12 ay', 'en': '12 months'},
+    '+4 Std.': {'tr': '+4 saat', 'en': '+4 hrs'},
+    '4 Stunden Wiederholung im Sommer geschenkt': {'tr': 'Yazın 4 saat tekrar dersi hediye', 'en': '4 hours of summer review for free'},
+    'Auf einen Blick': {'tr': 'Bir bakışta', 'en': 'At a glance'},
+    'Online oder vor Ort': {'tr': 'Online veya yüz yüze', 'en': 'Online or in person'},
+    'Saalbaustraße 22, Darmstadt': {'tr': 'Saalbaustraße 22, Darmstadt', 'en': 'Saalbaustraße 22, Darmstadt'},
+    '4 Std. geschenkt bei 12 Monaten': {'tr': '12 aylık kayda 4 saat hediye', 'en': '4 hrs free with 12 months'},
+    '0 € mit BuT': {'tr': 'BuT ile 0 €', 'en': '0 € with BuT'},
+    'Kostenübernahme durch das Jobcenter': {'tr': 'Ücreti Jobcenter karşılar', 'en': 'Costs covered by the Jobcenter'},
+    'Unverbindlich kennenlernen': {'tr': 'Bağlayıcı olmadan tanışın', 'en': 'Get to know us, no obligation'},
+    '6 Monate Nachhilfe – gezielte Unterstützung bei aktuellen Lernzielen': {
+        'tr': '6 aylık özel ders – güncel öğrenme hedeflerine yönelik destek',
+        'en': '6 months of tutoring – targeted support for current learning goals'},
+    'Wir begleiten Ihr Kind sechs Monate lang und setzen dort an, wo es gerade Unterstützung braucht. Gemeinsam arbeiten wir Lernlücken auf, bereiten anstehende Klassenarbeiten vor und besprechen die Ergebnisse. Wir verfolgen die Noten und Lernfortschritte und passen die Förderung bei Bedarf an.': {
+        'tr': 'Çocuğunuza altı ay boyunca eşlik ediyor ve tam da desteğe ihtiyaç duyduğu yerden başlıyoruz. Birlikte eksik konuları kapatıyor, yaklaşan sınavlara hazırlanıyor ve sonuçları değerlendiriyoruz. Notları ve öğrenme ilerlemesini takip ediyor, gerektiğinde desteği uyarlıyoruz.',
+        'en': 'We support your child for six months and start exactly where help is needed right now. Together we close learning gaps, prepare for upcoming tests and go through the results. We follow grades and learning progress and adjust the support when needed.'},
+    '12 Monate Nachhilfe – kontinuierliche Lernbegleitung über das ganze Jahr': {
+        'tr': '12 aylık özel ders – tüm yıl boyunca sürekli öğrenme desteği',
+        'en': '12 months of tutoring – continuous support all year round'},
+    'Wir begleiten Ihr Kind zwölf Monate lang und behalten seine Noten und Lernfortschritte über mehrere Schulphasen hinweg im Blick. Neben der Vorbereitung auf Klassenarbeiten festigen wir das Gelernte und unterstützen Ihr Kind dabei, selbstständiger zu lernen. Bei neuen Themen oder beim Wechsel ins nächste Schulhalbjahr passen wir die Förderung an.': {
+        'tr': 'Çocuğunuza on iki ay boyunca eşlik ediyor, notlarını ve öğrenme ilerlemesini birden fazla okul dönemi boyunca takip ediyoruz. Sınavlara hazırlığın yanı sıra öğrenilenleri pekiştiriyor ve çocuğunuzun daha bağımsız öğrenmesini destekliyoruz. Yeni konularda veya bir sonraki yarıyıla geçişte desteği uyarlıyoruz.',
+        'en': 'We support your child for twelve months and keep an eye on grades and learning progress across several school terms. Besides preparing for tests, we consolidate what has been learned and help your child learn more independently. With new topics or the move into the next school term, we adjust the support.'},
+    'Begleitung bei den Hausaufgaben': {'tr': 'Ödevlerde rehberlik', 'en': 'Help with homework'},
+    'Hausaufgaben\u00adbetreuung': {'tr': 'Ödev desteği', 'en': 'Homework support'},
+    'Std.': {'tr': 'saat', 'en': 'hrs'},
+    'Sommer-Wiederholungspaket': {'tr': 'Yaz Tekrar Paketi', 'en': 'Summer review package'},
+    '4 Stunden Wiederholungsunterricht geschenkt, wenn du dich für 12 Monate anmeldest.': {
+        'tr': '12 aylık kayda 4 saat ek tekrar dersi hediye!',
+        'en': '4 hours of review lessons for free when you sign up for 12 months.'},
+    'In den Sommerferien, bevor die Schule wieder beginnt, festigst du den Stoff des letzten Schuljahres, wiederholst, was dir schwergefallen ist, und startest besser vorbereitet ins neue Schuljahr. Die Termine planen wir vor den Sommerferien gemeinsam.': {
+        'tr': 'Yaz tatilinde, okullar açılmadan önce geçen yıl öğrendiğin konuları pekiştirir, zorlandığın konuları tekrar eder ve yeni okul yılına daha hazırlıklı başlarsın. Ders tarihlerini yaz dönemi başlamadan önce birlikte planlarız.',
+        'en': 'In the summer holidays, before school starts again, you consolidate last year’s material, go over what you found hard and start the new school year better prepared. We plan the dates together before the summer holidays.'},
     'Regulärer Monatsbeitrag': {'tr': 'Normal aylık ücret', 'en': 'Regular monthly fee'},
     '10 % Rabatt auf jeden Monatsbeitrag': {'tr': 'Her aylık ücrette %10 indirim', 'en': '10% off every monthly fee'},
     '−10 %': {'tr': '−%10', 'en': '−10%'},
@@ -194,7 +223,7 @@ TEXTS = {
         'en': 'At the Jobcenter or the responsible office – we’re happy to explain the next steps.'},
 
     # FAQ
-    '05 / Häufige Fragen': {'tr': '05 / Sık sorulan sorular', 'en': '05 / Frequently asked questions'},
+    'Häufige Fragen': {'tr': 'Sık sorulan sorular', 'en': 'Frequently asked questions'},
     'Gut zu wissen.': {'tr': 'Bilmekte fayda var.', 'en': 'Good to know.'},
     'Die wichtigsten Antworten auf einen Blick. Noch etwas offen? Frag uns einfach.': {
         'tr': 'En önemli cevaplar bir bakışta. Aklında soru mu kaldı? Bize sor.',
@@ -230,7 +259,7 @@ TEXTS = {
     'Apfel auf einem Stapel Schulbücher': {'tr': 'Bir yığın okul kitabının üzerinde elma', 'en': 'Apple on a stack of school books'},
 
     # Advice form
-    '06 / Beratung': {'tr': '06 / Danışmanlık', 'en': '06 / Advice'},
+    'Beratung': {'tr': 'Danışmanlık', 'en': 'Advice'},
     'Dein Lernweg.': {'tr': 'Öğrenme yolunu', 'en': 'Your learning path.'},
     'Gemeinsam finden.': {'tr': 'birlikte bulalım.', 'en': 'Found together.'},
     'Welche Fächer brauchst du? Online oder vor Ort? Gemeinsam finden wir heraus, welche Unterstützung zu dir passt.': {
@@ -265,7 +294,6 @@ TEXTS = {
     'Anfrage senden': {'tr': 'Talebi gönder', 'en': 'Send request'},
 
     # Contact
-    '07 / Kontakt': {'tr': '07 / İletişim', 'en': '07 / Contact'},
     'So erreichst du uns.': {'tr': 'Bize böyle ulaşabilirsin.', 'en': 'How to reach us.'},
     'Ruf uns an, schreib uns eine E-Mail oder besuch uns direkt im Lernzentrum.': {
         'tr': 'Bizi ara, e-posta yaz ya da doğrudan öğrenme merkezimize gel.',
@@ -322,4 +350,113 @@ TEXTS = {
         'tr': 'FOKUS Lernzentrum Darmstadt galerisi: merkezimizden kareler çok yakında burada.',
         'en': 'Gallery of FOKUS Lernzentrum Darmstadt: a look inside our learning centre is coming soon.'},
     'Wir melden uns so schnell wie möglich bei dir.': {'tr': 'En kısa sürede sana dönüş yapacağız.', 'en': 'We’ll get back to you as soon as possible.'},
+
+    # Robotics
+    'Robotik': {'tr': 'Robotik', 'en': 'Robotics'},
+    'Robotik — FOKUS Lernzentrum Darmstadt': {'tr': 'Robotik — FOKUS Lernzentrum Darmstadt', 'en': 'Robotics — FOKUS Lernzentrum Darmstadt'},
+    'Robotik im FOKUS Lernzentrum Darmstadt: LEGO Robotik, Arduino-Projekte und Programmieren mit Scratch.': {
+        'tr': 'FOKUS Lernzentrum Darmstadt’ta robotik: LEGO robotik, Arduino projeleri ve Scratch ile programlama.',
+        'en': 'Robotics at FOKUS Lernzentrum Darmstadt: LEGO robotics, Arduino projects and programming with Scratch.'},
+    'KI kann heute schreiben, sprechen und Bilder malen. Als Nächstes bekommt sie einen Körper und bewegt sich. Das ist Robotik.': {
+        'tr': 'Yapay zekâ bugün yazıyor, konuşuyor, resim çiziyor. Sırada bir bedene kavuşup hareket etmesi var. Robotik işte bu.',
+        'en': 'Today AI can write, speak and paint pictures. Next it gets a body and starts to move. That is robotics.'},
+    'LEGO Robotik': {'tr': 'LEGO Robotik', 'en': 'LEGO Robotics'},
+    'läuft gerade': {'tr': 'devam ediyor', 'en': 'running now'},
+    'Läuft gerade': {'tr': 'Devam ediyor', 'en': 'Running now'},
+    'Termine': {'tr': 'Günler', 'en': 'Dates'},
+    'Preis': {'tr': 'Ücret', 'en': 'Price'},
+    'Kleiner Tischroboter mit Bildschirmgesicht': {'tr': 'Yüzü ekran olan küçük masa robotu', 'en': 'Small desk robot with a screen for a face'},
+    'In diesem Workshop baust du einen Roboter aus LEGO Steinen, Motoren und Sensoren. Danach programmierst du ihn: Er fährt los, erkennt Hindernisse und reagiert darauf.': {
+        'tr': 'Bu atölyede LEGO parçaları, motorlar ve sensörlerle bir robot yaparsın. Sonra onu programlarsın: yola çıkar, engelleri fark eder ve tepki verir.',
+        'en': 'In this workshop you build a robot from LEGO bricks, motors and sensors. Then you program it: it drives off, spots obstacles and reacts to them.'},
+    'Dauer': {'tr': 'Süre', 'en': 'Duration'},
+    '8 Stunden an 2 Tagen': {'tr': '2 günde 8 saat', 'en': '8 hours over 2 days'},
+    'demnächst': {'tr': 'çok yakında', 'en': 'coming soon'},
+    'Und viele weitere Projekte': {'tr': 'Ve daha pek çok proje', 'en': 'And many more projects'},
+    'Aus Lampen, Sensoren und Motoren lässt sich noch viel mehr bauen.': {
+        'tr': 'Lambalar, sensörler ve motorlarla çok daha fazlası yapılabilir.',
+        'en': 'You can build much more from lights, sensors and motors.'},
+    'Ein Roboterauto aus Bausteinen vor einer Mauer': {'tr': 'Duvarın önünde, yapı parçalarından bir robot araba', 'en': 'A robot car made of bricks in front of a wall'},
+    'Losfahren': {'tr': 'Yola çık', 'en': 'Drive'},
+    'Ein Arduino ist ein kleiner Computer auf einer Platine. Du schließt Lampen, Sensoren und Motoren an und schreibst das Programm dazu. Hier sind vier Beispiele zum Ausprobieren.': {
+        'tr': 'Arduino, tek bir devre kartından oluşan küçük bir bilgisayardır. Lambaları, sensörleri ve motorları bağlar, programını kendin yazarsın. İşte deneyebileceğin dört örnek.',
+        'en': 'An Arduino is a small computer on a circuit board. You connect lights, sensors and motors and write the program for them. Here are four examples to try out.'},
+    'Ampel mit drei LEDs': {'tr': 'Üç LED’li trafik ışığı', 'en': 'Traffic light with three LEDs'},
+    'Ampel': {'tr': 'Trafik ışığı', 'en': 'Traffic light'},
+    'Drei LEDs, die in der richtigen Reihenfolge schalten.': {'tr': 'Doğru sırayla yanan üç LED.', 'en': 'Three LEDs that switch in the right order.'},
+    'Weiterschalten': {'tr': 'Işığı değiştir', 'en': 'Change the light'},
+    'Abstandssensor und ein Auto, das näher kommt': {'tr': 'Mesafe sensörü ve yaklaşan bir araba', 'en': 'Distance sensor and a car coming closer'},
+    'Parksensor': {'tr': 'Park sensörü', 'en': 'Parking sensor'},
+    'Misst den Abstand und warnt, bevor es kracht.': {'tr': 'Mesafeyi ölçer ve çarpmadan önce uyarır.', 'en': 'Measures the distance and warns you before the crunch.'},
+    'Abstand': {'tr': 'Mesafe', 'en': 'Distance'},
+    'Topfpflanze mit Feuchtigkeitssensor und Anzeige': {'tr': 'Nem sensörlü ve ekranlı saksı bitkisi', 'en': 'Potted plant with a moisture sensor and display'},
+    'Feuchtigkeitsmesser': {'tr': 'Nem ölçer', 'en': 'Moisture meter'},
+    'Zeigt dir, wann deine Pflanze Wasser braucht.': {'tr': 'Bitkinin ne zaman su istediğini gösterir.', 'en': 'Shows you when your plant needs water.'},
+    'Gießen': {'tr': 'Sula', 'en': 'Water it'},
+    'Sprechender Tischroboter': {'tr': 'Konuşan masa robotu', 'en': 'Talking desk robot'},
+    'Hört zu, antwortet und bewegt sich dabei. Hier kommen KI und Robotik zusammen.': {
+        'tr': 'Dinler, cevap verir ve bunu yaparken hareket eder. Yapay zekâ ile robotik burada buluşur.',
+        'en': 'Listens, answers and moves while it talks. This is where AI and robotics meet.'},
+    'Sag etwas': {'tr': 'Bir şey söyle', 'en': 'Say something'},
+    'Hallo! Ich bin nur gezeichnet. Den echten baust du im Kurs.': {'tr': 'Merhaba! Ben sadece bir çizimim. Gerçeğini kursta yaparsın.', 'en': 'Hello! I’m only a drawing. You build the real one in the course.'},
+    'Wie war dein Tag?': {'tr': 'Günün nasıl geçti?', 'en': 'How was your day?'},
+    'Frag mich etwas!': {'tr': 'Bana bir şey sor!', 'en': 'Ask me something!'},
+    'In Scratch programmierst du mit bunten Blöcken, die wie Puzzleteile zusammenpassen. Ein guter Einstieg, wenn du noch nie programmiert hast.': {
+        'tr': 'Scratch’te yapboz gibi birbirine geçen renkli bloklarla programlarsın. Daha önce hiç programlama yapmadıysan güzel bir başlangıç.',
+        'en': 'In Scratch you program with colourful blocks that fit together like puzzle pieces. A good start if you have never programmed before.'},
+    'Wenn': {'tr': 'Yeşil bayrak', 'en': 'When'},
+    'grüne Flagge': {'tr': 'yeşil bayrak', 'en': 'green flag'},
+    'angeklickt wird': {'tr': 'tıklanınca', 'en': 'clicked'},
+    'gehe 10 Schritte': {'tr': '10 adım git', 'en': 'move 10 steps'},
+    'drehe dich einmal': {'tr': 'bir tur dön', 'en': 'turn around once'},
+    'sage Hallo!': {'tr': 'Merhaba! de', 'en': 'say Hello!'},
+    'Hallo!': {'tr': 'Merhaba!', 'en': 'Hello!'},
+    'Tipp mich an!': {'tr': 'Bana dokun!', 'en': 'Tap me!'},
+    'Roboter antippen': {'tr': 'Robota dokun', 'en': 'Tap the robot'},
+    'Na, du?': {'tr': 'Selam!', 'en': 'Hey there!'},
+    'Hihi, das kitzelt!': {'tr': 'Hihi, gıdıklandım!', 'en': 'Hihi, that tickles!'},
+    'Juhu!': {'tr': 'Yaşasın!', 'en': 'Yay!'},
+    'auf Anfrage': {'tr': 'bize sor', 'en': 'on request'},
+    '100 € für beide Tage': {'tr': 'iki gün için toplam 100 €', 'en': '100 € for both days'},
+    'Ort': {'tr': 'Yer', 'en': 'Location'},
+    'Gruppen': {'tr': 'Gruplar', 'en': 'Groups'},
+    'klein': {'tr': 'küçük', 'en': 'small'},
+    'Vorkenntnisse': {'tr': 'Ön bilgi', 'en': 'Experience'},
+    'nicht nötig': {'tr': 'gerekmez', 'en': 'not needed'},
+    'Material': {'tr': 'Malzeme', 'en': 'Materials'},
+    'liegt bereit': {'tr': 'kursta hazır', 'en': 'provided'},
+    'Zum Schluss': {'tr': 'Kurs sonunda', 'en': 'At the end'},
+    'Zertifikat': {'tr': 'sertifika', 'en': 'certificate'},
+
+    # Robotics: white sheet
+    'Das lernst du': {'tr': 'Neler öğrenirsin?', 'en': 'What you learn'},
+    'Logisch denken': {'tr': 'Mantıklı düşünmek', 'en': 'Logical thinking'},
+    'Ein Roboter tut genau das, was im Programm steht. Du zerlegst eine Aufgabe in kleine Schritte und bringst sie in die richtige Reihenfolge.': {
+        'tr': 'Robot, programda ne yazıyorsa onu yapar. Sen de bir görevi küçük adımlara böler, bunları doğru sıraya koyarsın.',
+        'en': 'A robot does exactly what the program says. You break a task into small steps and put them in the right order.'},
+    'Mathe und Physik anwenden': {'tr': 'Matematik ve fiziği kullanmak', 'en': 'Using maths and physics'},
+    'Abstand, Winkel, Zeit und Strom kennst du aus der Schule. Hier bewegst du damit einen Roboter.': {
+        'tr': 'Mesafe, açı, zaman ve elektriği okuldan biliyorsun. Burada bunlarla bir robotu hareket ettirirsin.',
+        'en': 'You know distance, angles, time and electricity from school. Here you use them to move a robot.'},
+    'Dranbleiben': {'tr': 'Pes etmemek', 'en': 'Sticking with it'},
+    'Kaum ein Programm läuft beim ersten Versuch. Du suchst den Fehler, behebst ihn und startest noch einmal.': {
+        'tr': 'Neredeyse hiçbir program ilk denemede çalışmaz. Hatayı bulur, düzeltir ve yeniden denersin.',
+        'en': 'Hardly any program works the first time. You find the mistake, fix it and try again.'},
+    'Fragen zu unseren Kursen?': {'tr': 'Kurslarımızla ilgili soruların mı var?', 'en': 'Questions about our courses?'},
+    'Schreib uns, wir beraten dich gern.': {'tr': 'Bize yaz, seve seve yardımcı oluruz.', 'en': 'Write to us, we’re happy to help.'},
+    'Skizze: Der Weg eines Roboters vom Start zum Ziel. Der erste Versuch endet an einem Stein, der zweite klappt.': {
+        'tr': 'Kroki: Bir robotun başlangıçtan hedefe yolu. İlk deneme bir taşta biter, ikincisi başarılı olur.',
+        'en': 'Sketch: a robot’s way from start to finish. The first try ends at a brick, the second one works.'},
+    'Start': {'tr': 'Başla', 'en': 'Start'},
+    'Ziel': {'tr': 'Hedef', 'en': 'Finish'},
+    '1. Versuch': {'tr': '1. deneme', 'en': '1st try'},
+    '2. Versuch': {'tr': '2. deneme', 'en': '2nd try'},
+
+    # Robotics: handwritten part names in the pictures
+    'Servomotor': {'tr': 'Servo motor', 'en': 'Servo motor'},
+    'dreht den Kopf': {'tr': 'başı çevirir', 'en': 'turns the head'},
+    'Sensor': {'tr': 'Sensör', 'en': 'Sensor'},
+    'Ultraschall': {'tr': 'Ultrason', 'en': 'Ultrasound'},
+    'Fühler': {'tr': 'Nem ucu', 'en': 'Probe'},
+    'Tipp auf die Flagge!': {'tr': 'Bayrağa dokun!', 'en': 'Tap the flag!'},
 }

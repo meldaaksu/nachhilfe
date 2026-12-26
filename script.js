@@ -74,9 +74,6 @@ document.addEventListener('keydown', (event) => {
 mobile.addEventListener('change', syncMenu);
 syncMenu();
 
-// Marquee: duplicate the items once so the loop is seamless.
-const track = document.querySelector('.marquee-track');
-track?.append(...[...track.children].map((item) => item.cloneNode(true)));
 
 // Subjects: language rows show the next phrase in their speech bubble each time they open.
 const subjectRows = [...document.querySelectorAll('.subject-row')];
@@ -242,9 +239,9 @@ if (!motion.matches && 'IntersectionObserver' in window) {
       counterObserver.unobserve(entry.target);
       const end = Number(entry.target.dataset.count);
       let value = 3;
-      entry.target.textContent = '3–3';
+      entry.target.textContent = '3\u200A–\u200A3';
       const timer = setInterval(() => {
-        entry.target.textContent = `3–${++value}`;
+        entry.target.textContent = `3\u200A–\u200A${++value}`;
         if (value >= end) clearInterval(timer);
       }, 80);
     });
@@ -278,6 +275,10 @@ if (form) {
   const submitButton = form.querySelector('button[type="submit"]');
   const formStatus = form.querySelector('.form-status');
 
+  // A link like index.html?thema=Robotik#kontakt ticks that subject.
+  const topic = new URLSearchParams(location.search).get('thema');
+  form.querySelectorAll('[name="subjects"]').forEach((box) => { if (box.value === topic) box.checked = true; });
+
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
 
@@ -306,3 +307,14 @@ if (form) {
     }
   });
 }
+
+// "At a glance" band: draw the highlighter strokes once, when the band first comes into view.
+(() => {
+  const glance = document.querySelector('.glance');
+  if (!glance) return;
+  if (!('IntersectionObserver' in window)) { glance.classList.add('is-seen'); return; }
+  const watch = new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting) { glance.classList.add('is-seen'); watch.disconnect(); }
+  }, { threshold: .6 });
+  watch.observe(glance);
+})();
